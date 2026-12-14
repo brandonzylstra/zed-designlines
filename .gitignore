@@ -1,0 +1,8 @@
+# Zed treats a root Cargo.toml as a Rust extension crate and then fails to build the grammar.
+Cargo.toml
+Cargo.lock
+bindings/
+target/
+
+# The grammar as Zed builds it.
+grammars/
