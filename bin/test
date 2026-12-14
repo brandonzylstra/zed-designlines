@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# `tree-sitter test` only looks in test/corpus and cannot be pointed elsewhere.
+# The corpus lives in spec/corpus, so link it into place for this run only.
+cd "$(dirname "$0")/.."
+
+# The version is written in extension.toml and tree-sitter.json; they must agree.
+extension_version=$(sed -n 's/^version = "\(.*\)"$/\1/p' extension.toml)
+grammar_version=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' tree-sitter.json | head -n 1)
+if [ "$grammar_version" != "$extension_version" ]; then
+  echo "bin/test: version mismatch: extension.toml has $extension_version but tree-sitter.json has $grammar_version" >&2
+  exit 1
+fi
+# The diagrams in docs/ must match the grammar and the scanner.
+bin/diagram --check
+# The design files must have unique ids and a footnote for every marker. Each example is checked on its own.
+bin/lint
+for example in spec/examples/*.design; do
+  bin/lint "$example"
+done
+if [ -e test ]; then
+  echo "bin/test: remove the existing 'test' entry first" >&2
+  exit 1
+fi
+mkdir test
+trap 'rm -f test/corpus; rmdir test' EXIT
+ln -s ../spec/corpus test/corpus
+
+tree-sitter test "$@"

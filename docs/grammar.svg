@@ -1,0 +1,540 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="772" height="3148" viewBox="0 0 772 3148">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="30" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold">The designlines grammar</text>
+<text x="24" y="52" font-family="Helvetica, Arial, sans-serif" font-size="13">Follow a track from left to right. A branch is a choice, and a loop under a box means it can repeat.</text>
+<rect x="24.0" y="70.0" width="177.5" height="24" rx="11" fill="#e3f4e1" stroke="#333" stroke-width="1.5"/>
+<text x="112.8" y="86.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">characters in the file</text>
+<rect x="217.5" y="70.0" width="105.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="270.0" y="86.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">another rule</text>
+<rect x="338.5" y="70.0" width="192.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="434.5" y="86.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">a token from the scanner</text>
+<text x="24" y="126" font-family="Helvetica, Arial, sans-serif" font-size="13">A rule whose name starts with an underscore is used for parsing but does not appear in the syntax tree.</text>
+<text x="24" y="174" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">source_file</text>
+<circle cx="32" cy="190" r="4.5" fill="#333"/>
+<path d="M32 190h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 190H72.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M148.0 190H168.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M72.0 190.0H148.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 190a10 10 0 0 1 10 10V200.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M148.0 210.0a10 10 0 0 0 10 -10V200.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="198.0" width="76.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="110.0" y="214.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_newline</text>
+<path d="M168.0 190h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M182.0 190H202.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M365.2 190H385.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M202.0 190.0H365.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M182.0 190a10 10 0 0 1 10 10V200.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M365.2 210.0a10 10 0 0 0 10 -10V200.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M202.0 210H222.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M345.2 210H365.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M222.0 210H242.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M325.2 210H345.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="242.0" y="198.0" width="54.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="269.1" y="214.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_item</text>
+<path d="M296.2 210.0H325.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M222.0 210a10 10 0 0 1 10 10V232.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M325.2 242.0a10 10 0 0 0 10 -10V220.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="242.0" y="230.0" width="83.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="283.6" y="246.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">separator</text>
+<path d="M222.0 210a10 10 0 0 1 10 10V264.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M325.2 274.0a10 10 0 0 0 10 -10V220.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="242.0" y="262.0" width="47.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="265.5" y="278.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">part</text>
+<path d="M289.0 274.0H325.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M222.0 210a10 10 0 0 1 10 10V296.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M325.2 306.0a10 10 0 0 0 10 -10V220.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="242.0" y="294.0" width="68.8" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="276.4" y="310.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">subpart</text>
+<path d="M310.8 306.0H325.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M345.2 210a10 10 0 0 1 10 10V316.0a10 10 0 0 1 -10 10H222.0a10 10 0 0 1 -10 -10V220.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M278.6 326.0l8 -4.5v9z" fill="#333"/>
+<path d="M385.2 190h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="405.2" cy="190" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="368" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">separator</text>
+<circle cx="32" cy="396" r="4.5" fill="#333"/>
+<path d="M32 396h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="384.0" width="141.2" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="122.6" y="400.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_separator_marker</text>
+<path d="M193.2 396h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="207.2" y="384.0" width="76.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="245.2" y="400.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_newline</text>
+<path d="M283.2 396h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="303.2" cy="396" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="444" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">part</text>
+<circle cx="32" cy="472" r="4.5" fill="#333"/>
+<path d="M32 472h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="460.0" width="206.5" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="155.2" y="476.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">heading  (from _heading_1)</text>
+<path d="M258.5 472h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M272.5 472H292.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M441.2 472H461.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M292.5 472.0H441.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M272.5 472a10 10 0 0 1 10 10V482.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M441.2 492.0a10 10 0 0 0 10 -10V482.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M292.5 492H312.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M421.2 492H441.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M312.5 492H332.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M401.2 492H421.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="332.5" y="480.0" width="54.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="359.6" y="496.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_item</text>
+<path d="M386.8 492.0H401.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M312.5 492a10 10 0 0 1 10 10V514.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M401.2 524.0a10 10 0 0 0 10 -10V502.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="332.5" y="512.0" width="68.8" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="366.9" y="528.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">subpart</text>
+<path d="M421.2 492a10 10 0 0 1 10 10V534.0a10 10 0 0 1 -10 10H312.5a10 10 0 0 1 -10 -10V502.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M361.9 544.0l8 -4.5v9z" fill="#333"/>
+<path d="M461.2 472h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="481.2" cy="472" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="586" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">subpart</text>
+<circle cx="32" cy="614" r="4.5" fill="#333"/>
+<path d="M32 614h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="602.0" width="206.5" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="155.2" y="618.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">heading  (from _heading_2)</text>
+<path d="M258.5 614h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M272.5 614H292.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M386.8 614H406.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M292.5 614.0H386.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M272.5 614a10 10 0 0 1 10 10V624.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M386.8 634.0a10 10 0 0 0 10 -10V624.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M292.5 634H312.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M366.8 634H386.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="312.5" y="622.0" width="54.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="339.6" y="638.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_item</text>
+<path d="M366.8 634a10 10 0 0 1 10 10V644.0a10 10 0 0 1 -10 10H312.5a10 10 0 0 1 -10 -10V644.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M334.6 654.0l8 -4.5v9z" fill="#333"/>
+<path d="M406.8 614h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="426.8" cy="614" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="696" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">_heading_1</text>
+<circle cx="32" cy="724" r="4.5" fill="#333"/>
+<path d="M32 724h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="712.0" width="228.2" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="166.1" y="728.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">heading_text  (from _title_1)</text>
+<path d="M280.2 724h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="294.2" y="712.0" width="76.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="332.2" y="728.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_newline</text>
+<path d="M370.2 724h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="384.2" y="712.0" width="141.2" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="454.9" y="728.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">heading_underline</text>
+<path d="M525.5 724h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="539.5" y="712.0" width="76.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="577.5" y="728.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_newline</text>
+<path d="M615.5 724h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="635.5" cy="724" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="772" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">_heading_2</text>
+<circle cx="32" cy="800" r="4.5" fill="#333"/>
+<path d="M32 800h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="788.0" width="228.2" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="166.1" y="804.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">heading_text  (from _title_2)</text>
+<path d="M280.2 800h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="294.2" y="788.0" width="76.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="332.2" y="804.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_newline</text>
+<path d="M370.2 800h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="384.2" y="788.0" width="141.2" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="454.9" y="804.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">heading_underline</text>
+<path d="M525.5 800h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="539.5" y="788.0" width="76.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="577.5" y="804.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_newline</text>
+<path d="M615.5 800h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="635.5" cy="800" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="848" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">_item</text>
+<circle cx="32" cy="876" r="4.5" fill="#333"/>
+<path d="M32 876h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 876H72.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M148.0 876H168.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="864.0" width="68.8" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="106.4" y="880.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">comment</text>
+<path d="M140.8 876.0H148.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 876a10 10 0 0 1 10 10V898.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M148.0 908.0a10 10 0 0 0 10 -10V886.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="896.0" width="68.8" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="106.4" y="912.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">section</text>
+<path d="M140.8 908.0H148.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 876a10 10 0 0 1 10 10V930.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M148.0 940.0a10 10 0 0 0 10 -10V886.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="928.0" width="76.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="110.0" y="944.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">decision</text>
+<path d="M52.0 876a10 10 0 0 1 10 10V962.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M148.0 972.0a10 10 0 0 0 10 -10V886.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="960.0" width="76.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="110.0" y="976.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">footnote</text>
+<path d="M52.0 876a10 10 0 0 1 10 10V994.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M148.0 1004.0a10 10 0 0 0 10 -10V886.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="992.0" width="47.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="95.5" y="1008.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">note</text>
+<path d="M119.0 1004.0H148.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M168.0 876h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="188.0" cy="876" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="1052" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">comment</text>
+<circle cx="32" cy="1080" r="4.5" fill="#333"/>
+<path d="M32 1080h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="1068.0" width="97.8" height="24" rx="11" fill="#e3f4e1" stroke="#333" stroke-width="1.5"/>
+<text x="100.9" y="1084.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">/#[^\r\n]*/</text>
+<path d="M149.8 1080h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="163.8" y="1068.0" width="76.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="201.8" y="1084.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_newline</text>
+<path d="M239.8 1080h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="259.8" cy="1080" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="1128" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">section</text>
+<circle cx="32" cy="1156" r="4.5" fill="#333"/>
+<path d="M32 1156h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="1144.0" width="126.8" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="115.4" y="1160.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">section_heading</text>
+<path d="M178.8 1156h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M192.8 1156H212.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M288.8 1156H308.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M212.8 1156.0H288.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M192.8 1156a10 10 0 0 1 10 10V1166.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M288.8 1176.0a10 10 0 0 0 10 -10V1166.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="212.8" y="1164.0" width="76.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="250.8" y="1180.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">metadata</text>
+<path d="M308.8 1156h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="322.8" y="1144.0" width="76.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="360.8" y="1160.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_newline</text>
+<path d="M398.8 1156h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M412.8 1156H432.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M487.0 1156H507.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M432.8 1156.0H487.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M412.8 1156a10 10 0 0 1 10 10V1166.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M487.0 1176.0a10 10 0 0 0 10 -10V1166.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="432.8" y="1164.0" width="54.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="459.9" y="1180.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">block</text>
+<path d="M507.0 1156h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="527.0" cy="1156" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="1224" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">decision</text>
+<circle cx="32" cy="1252" r="4.5" fill="#333"/>
+<path d="M32 1252h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="1240.0" width="47.0" height="24" rx="11" fill="#e3f4e1" stroke="#333" stroke-width="1.5"/>
+<text x="75.5" y="1256.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">"- "</text>
+<path d="M99.0 1252h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M113.0 1252H133.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M375.2 1252H395.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="133.0" y="1240.0" width="112.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="189.1" y="1256.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">decision_text</text>
+<path d="M245.2 1252h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M259.2 1252H279.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M355.2 1252H375.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M279.2 1252.0H355.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M259.2 1252a10 10 0 0 1 10 10V1262.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M355.2 1272.0a10 10 0 0 0 10 -10V1262.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="279.2" y="1260.0" width="76.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="317.2" y="1276.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">metadata</text>
+<path d="M113.0 1252a10 10 0 0 1 10 10V1294.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M375.2 1304.0a10 10 0 0 0 10 -10V1262.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="133.0" y="1292.0" width="76.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="171.0" y="1308.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">metadata</text>
+<path d="M209.0 1304.0H375.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M395.2 1252h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="409.2" y="1240.0" width="76.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="447.2" y="1256.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_newline</text>
+<path d="M485.2 1252h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M499.2 1252H519.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M573.5 1252H593.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M519.2 1252.0H573.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M499.2 1252a10 10 0 0 1 10 10V1262.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M573.5 1272.0a10 10 0 0 0 10 -10V1262.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="519.2" y="1260.0" width="54.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="546.4" y="1276.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">block</text>
+<path d="M593.5 1252h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="613.5" cy="1252" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="1352" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">decision_text</text>
+<circle cx="32" cy="1380" r="4.5" fill="#333"/>
+<path d="M32 1380h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 1380H72.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M140.8 1380H160.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="1368.0" width="68.8" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="106.4" y="1384.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_inline</text>
+<path d="M140.8 1380a10 10 0 0 1 10 10V1390.0a10 10 0 0 1 -10 10H72.0a10 10 0 0 1 -10 -10V1390.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M101.4 1400.0l8 -4.5v9z" fill="#333"/>
+<path d="M160.8 1380h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="180.8" cy="1380" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="1442" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">_inline</text>
+<circle cx="32" cy="1470" r="4.5" fill="#333"/>
+<path d="M32 1470h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 1470H72.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M177.0 1470H197.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="1458.0" width="105.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="124.5" y="1474.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">priority_tag</text>
+<path d="M52.0 1470a10 10 0 0 1 10 10V1492.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M177.0 1502.0a10 10 0 0 0 10 -10V1480.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="1490.0" width="90.5" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="117.2" y="1506.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">status_tag</text>
+<path d="M162.5 1502.0H177.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 1470a10 10 0 0 1 10 10V1524.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M177.0 1534.0a10 10 0 0 0 10 -10V1480.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="1522.0" width="39.8" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="91.9" y="1538.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">tag</text>
+<path d="M111.8 1534.0H177.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 1470a10 10 0 0 1 10 10V1556.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M177.0 1566.0a10 10 0 0 0 10 -10V1480.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="1554.0" width="83.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="113.6" y="1570.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">reference</text>
+<path d="M155.2 1566.0H177.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 1470a10 10 0 0 1 10 10V1588.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M177.0 1598.0a10 10 0 0 0 10 -10V1480.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="1586.0" width="47.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="95.5" y="1602.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">code</text>
+<path d="M119.0 1598.0H177.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 1470a10 10 0 0 1 10 10V1620.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M177.0 1630.0a10 10 0 0 0 10 -10V1480.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="1618.0" width="47.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="95.5" y="1634.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">text</text>
+<path d="M119.0 1630.0H177.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M197.0 1470h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="217.0" cy="1470" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="1678" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">metadata</text>
+<circle cx="32" cy="1706" r="4.5" fill="#333"/>
+<path d="M32 1706h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="1694.0" width="126.8" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="115.4" y="1710.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_metadata_start</text>
+<path d="M178.8 1706h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M192.8 1706H212.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M332.2 1706H352.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="212.8" y="1694.0" width="119.5" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="272.5" y="1710.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_metadata_item</text>
+<path d="M332.2 1706a10 10 0 0 1 10 10V1716.0a10 10 0 0 1 -10 10H212.8a10 10 0 0 1 -10 -10V1716.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M267.5 1726.0l8 -4.5v9z" fill="#333"/>
+<path d="M352.2 1706h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="372.2" cy="1706" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="1768" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">_metadata_item</text>
+<circle cx="32" cy="1796" r="4.5" fill="#333"/>
+<path d="M32 1796h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 1796H72.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M177.0 1796H197.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="1784.0" width="105.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="124.5" y="1800.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">priority_tag</text>
+<path d="M52.0 1796a10 10 0 0 1 10 10V1818.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M177.0 1828.0a10 10 0 0 0 10 -10V1806.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="1816.0" width="90.5" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="117.2" y="1832.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">status_tag</text>
+<path d="M162.5 1828.0H177.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 1796a10 10 0 0 1 10 10V1850.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M177.0 1860.0a10 10 0 0 0 10 -10V1806.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="1848.0" width="39.8" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="91.9" y="1864.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">tag</text>
+<path d="M111.8 1860.0H177.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 1796a10 10 0 0 1 10 10V1882.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M177.0 1892.0a10 10 0 0 0 10 -10V1806.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="1880.0" width="83.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="113.6" y="1896.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">reference</text>
+<path d="M155.2 1892.0H177.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M197.0 1796h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="217.0" cy="1796" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="1940" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">_line_metadata</text>
+<circle cx="32" cy="1968" r="4.5" fill="#333"/>
+<path d="M32 1968h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="1956.0" width="163.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="133.5" y="1972.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_line_metadata_start</text>
+<path d="M215.0 1968h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M229.0 1968H249.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M368.5 1968H388.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="249.0" y="1956.0" width="119.5" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="308.8" y="1972.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_metadata_item</text>
+<path d="M368.5 1968a10 10 0 0 1 10 10V1978.0a10 10 0 0 1 -10 10H249.0a10 10 0 0 1 -10 -10V1978.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M303.8 1988.0l8 -4.5v9z" fill="#333"/>
+<path d="M388.5 1968h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="408.5" cy="1968" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="2030" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">footnote</text>
+<circle cx="32" cy="2058" r="4.5" fill="#333"/>
+<path d="M32 2058h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="2046.0" width="83.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="93.6" y="2062.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">reference</text>
+<path d="M135.2 2058h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M149.2 2058H169.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M354.2 2058H374.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M169.2 2058.0H354.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M149.2 2058a10 10 0 0 1 10 10V2068.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M354.2 2078.0a10 10 0 0 0 10 -10V2068.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M169.2 2078H189.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M334.2 2078H354.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M189.2 2078H209.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M314.2 2078H334.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="209.2" y="2066.0" width="105.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="261.8" y="2082.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">priority_tag</text>
+<path d="M189.2 2078a10 10 0 0 1 10 10V2100.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M314.2 2110.0a10 10 0 0 0 10 -10V2088.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="209.2" y="2098.0" width="90.5" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="254.5" y="2114.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">status_tag</text>
+<path d="M299.8 2110.0H314.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M189.2 2078a10 10 0 0 1 10 10V2132.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M314.2 2142.0a10 10 0 0 0 10 -10V2088.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="209.2" y="2130.0" width="39.8" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="229.1" y="2146.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">tag</text>
+<path d="M249.0 2142.0H314.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M189.2 2078a10 10 0 0 1 10 10V2164.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M314.2 2174.0a10 10 0 0 0 10 -10V2088.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="209.2" y="2162.0" width="47.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="232.8" y="2178.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">code</text>
+<path d="M256.2 2174.0H314.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M189.2 2078a10 10 0 0 1 10 10V2196.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M314.2 2206.0a10 10 0 0 0 10 -10V2088.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="209.2" y="2194.0" width="47.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="232.8" y="2210.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">text</text>
+<path d="M256.2 2206.0H314.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M334.2 2078a10 10 0 0 1 10 10V2216.0a10 10 0 0 1 -10 10H189.2a10 10 0 0 1 -10 -10V2088.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M256.8 2226.0l8 -4.5v9z" fill="#333"/>
+<path d="M374.2 2058h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M388.2 2058H408.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M484.2 2058H504.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M408.2 2058.0H484.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M388.2 2058a10 10 0 0 1 10 10V2068.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M484.2 2078.0a10 10 0 0 0 10 -10V2068.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="408.2" y="2066.0" width="76.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="446.2" y="2082.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">metadata</text>
+<path d="M504.2 2058h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="518.2" y="2046.0" width="76.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="556.2" y="2062.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_newline</text>
+<path d="M594.2 2058h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M608.2 2058H628.2" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M682.5 2058H702.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M628.2 2058.0H682.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M608.2 2058a10 10 0 0 1 10 10V2068.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M682.5 2078.0a10 10 0 0 0 10 -10V2068.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="628.2" y="2066.0" width="54.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="655.4" y="2082.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">block</text>
+<path d="M702.5 2058h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="722.5" cy="2058" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="2268" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">note</text>
+<circle cx="32" cy="2296" r="4.5" fill="#333"/>
+<path d="M32 2296h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 2296H72.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M509.8 2296H529.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M72.0 2296H92.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M197.0 2296H217.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="92.0" y="2284.0" width="105.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="144.5" y="2300.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">priority_tag</text>
+<path d="M72.0 2296a10 10 0 0 1 10 10V2318.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M197.0 2328.0a10 10 0 0 0 10 -10V2306.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="92.0" y="2316.0" width="90.5" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="137.2" y="2332.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">status_tag</text>
+<path d="M182.5 2328.0H197.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M72.0 2296a10 10 0 0 1 10 10V2350.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M197.0 2360.0a10 10 0 0 0 10 -10V2306.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="92.0" y="2348.0" width="39.8" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="111.9" y="2364.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">tag</text>
+<path d="M131.8 2360.0H197.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M72.0 2296a10 10 0 0 1 10 10V2382.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M197.0 2392.0a10 10 0 0 0 10 -10V2306.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="92.0" y="2380.0" width="47.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="115.5" y="2396.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">code</text>
+<path d="M139.0 2392.0H197.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M72.0 2296a10 10 0 0 1 10 10V2414.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M197.0 2424.0a10 10 0 0 0 10 -10V2306.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="92.0" y="2412.0" width="47.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="115.5" y="2428.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">text</text>
+<path d="M139.0 2424.0H197.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M217.0 2296h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M231.0 2296H251.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M359.8 2296H379.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M251.0 2296.0H359.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M231.0 2296a10 10 0 0 1 10 10V2306.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M359.8 2316.0a10 10 0 0 0 10 -10V2306.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M251.0 2316H271.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M339.8 2316H359.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="271.0" y="2304.0" width="68.8" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="305.4" y="2320.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_inline</text>
+<path d="M339.8 2316a10 10 0 0 1 10 10V2326.0a10 10 0 0 1 -10 10H271.0a10 10 0 0 1 -10 -10V2326.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M300.4 2336.0l8 -4.5v9z" fill="#333"/>
+<path d="M379.8 2296h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M393.8 2296H413.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M489.8 2296H509.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M413.8 2296.0H489.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M393.8 2296a10 10 0 0 1 10 10V2306.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M489.8 2316.0a10 10 0 0 0 10 -10V2306.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="413.8" y="2304.0" width="76.0" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="451.8" y="2320.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">metadata</text>
+<path d="M52.0 2296a10 10 0 0 1 10 10V2446.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M509.8 2456.0a10 10 0 0 0 10 -10V2306.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="2444.0" width="242.8" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="193.4" y="2460.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">metadata  (from _line_metadata)</text>
+<path d="M314.8 2456.0H509.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M529.8 2296h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="543.8" y="2284.0" width="76.0" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="581.8" y="2300.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_newline</text>
+<path d="M619.8 2296h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M633.8 2296H653.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M708.0 2296H728.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M653.8 2296.0H708.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M633.8 2296a10 10 0 0 1 10 10V2306.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M708.0 2316.0a10 10 0 0 0 10 -10V2306.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="653.8" y="2304.0" width="54.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="680.9" y="2320.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">block</text>
+<path d="M728.0 2296h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="748.0" cy="2296" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="2504" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">block</text>
+<circle cx="32" cy="2532" r="4.5" fill="#333"/>
+<path d="M32 2532h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="2520.0" width="68.8" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="86.4" y="2536.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_indent</text>
+<path d="M120.8 2532h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M134.8 2532H154.8" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M209.0 2532H229.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="154.8" y="2520.0" width="54.2" height="24" rx="2" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="181.9" y="2536.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_item</text>
+<path d="M209.0 2532a10 10 0 0 1 10 10V2542.0a10 10 0 0 1 -10 10H154.8a10 10 0 0 1 -10 -10V2542.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M176.9 2552.0l8 -4.5v9z" fill="#333"/>
+<path d="M229.0 2532h14" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="243.0" y="2520.0" width="68.8" height="24" rx="2" fill="#fff3cf" stroke="#333" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="277.4" y="2536.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">_dedent</text>
+<path d="M311.8 2532h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="331.8" cy="2532" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="2594" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">status_tag</text>
+<circle cx="32" cy="2622" r="4.5" fill="#333"/>
+<path d="M32 2622h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="2610.0" width="438.5" height="24" rx="11" fill="#e3f4e1" stroke="#333" stroke-width="1.5"/>
+<text x="271.2" y="2626.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">@planned, @proposed or @debatable, optionally with (value)</text>
+<path d="M490.5 2622h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="510.5" cy="2622" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="2670" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">priority_tag</text>
+<circle cx="32" cy="2698" r="4.5" fill="#333"/>
+<path d="M32 2698h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="2686.0" width="358.8" height="24" rx="11" fill="#e3f4e1" stroke="#333" stroke-width="1.5"/>
+<text x="231.4" y="2702.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">@critical or @security, optionally with (value)</text>
+<path d="M410.8 2698h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="430.8" cy="2698" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="2746" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">tag</text>
+<circle cx="32" cy="2774" r="4.5" fill="#333"/>
+<path d="M32 2774h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="2762.0" width="235.5" height="24" rx="11" fill="#e3f4e1" stroke="#333" stroke-width="1.5"/>
+<text x="169.8" y="2778.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">@name, optionally with (value)</text>
+<path d="M287.5 2774h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="307.5" cy="2774" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="2822" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">reference</text>
+<circle cx="32" cy="2850" r="4.5" fill="#333"/>
+<path d="M32 2850h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="2838.0" width="83.2" height="24" rx="11" fill="#e3f4e1" stroke="#333" stroke-width="1.5"/>
+<text x="93.6" y="2854.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">/\[\d+\]/</text>
+<path d="M135.2 2850h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="155.2" cy="2850" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="2898" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">code</text>
+<circle cx="32" cy="2926" r="4.5" fill="#333"/>
+<path d="M32 2926h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="52.0" y="2914.0" width="112.2" height="24" rx="11" fill="#e3f4e1" stroke="#333" stroke-width="1.5"/>
+<text x="108.1" y="2930.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">/`[^`\r\n]+`/</text>
+<path d="M164.2 2926h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="184.2" cy="2926" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+<text x="24" y="2974" font-family="Menlo, Consolas, monospace" font-size="14" font-weight="bold">text</text>
+<circle cx="32" cy="3002" r="4.5" fill="#333"/>
+<path d="M32 3002h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 3002H72.0" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M191.5 3002H211.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="2990.0" width="119.5" height="24" rx="11" fill="#e3f4e1" stroke="#333" stroke-width="1.5"/>
+<text x="131.8" y="3006.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">a run of words</text>
+<path d="M52.0 3002a10 10 0 0 1 10 10V3024.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M191.5 3034.0a10 10 0 0 0 10 -10V3012.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="3022.0" width="39.8" height="24" rx="11" fill="#e3f4e1" stroke="#333" stroke-width="1.5"/>
+<text x="91.9" y="3038.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">"@"</text>
+<path d="M111.8 3034.0H191.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 3002a10 10 0 0 1 10 10V3056.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M191.5 3066.0a10 10 0 0 0 10 -10V3012.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="3054.0" width="39.8" height="24" rx="11" fill="#e3f4e1" stroke="#333" stroke-width="1.5"/>
+<text x="91.9" y="3070.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">"["</text>
+<path d="M111.8 3066.0H191.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M52.0 3002a10 10 0 0 1 10 10V3088.0a10 10 0 0 0 10 10" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M191.5 3098.0a10 10 0 0 0 10 -10V3012.0a10 10 0 0 1 10 -10" stroke="#333" stroke-width="1.5" fill="none"/>
+<rect x="72.0" y="3086.0" width="39.8" height="24" rx="11" fill="#e3f4e1" stroke="#333" stroke-width="1.5"/>
+<text x="91.9" y="3102.0" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="12">"`"</text>
+<path d="M111.8 3098.0H191.5" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M211.5 3002h20" stroke="#333" stroke-width="1.5" fill="none"/>
+<circle cx="231.5" cy="3002" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>
+</svg>

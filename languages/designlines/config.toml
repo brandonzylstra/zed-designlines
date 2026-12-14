@@ -1,0 +1,12 @@
+name = "DesignLines"
+grammar = "designlines"
+path_suffixes = ["design", "taskpaper"] # the grammar is based on the .taskpaper format, and this plugin can be used for such files
+tab_size = 2
+hard_tabs = false
+# close = false:    automatic insertion of closing characters when an opening character is entered is error-prone, thus bad UX!
+# surround = true:  surrounding words or phrases with punctuation is reliable and extremely useful, on the other hand.
+brackets = [
+  { start = "(", end = ")", close = false, surround = true, newline = false },
+  { start = "[", end = "]", close = false, surround = true, newline = false },
+  { start = '"', end = '"', close = false, surround = true, newline = false },
+]

@@ -1,0 +1,44 @@
+The DesignLines grammar shares many features with the TaskPaper grammar:
+  - Lines ending with a colon (that are not underlined) are parsed as section headings @id(GRAMMAR-01)
+  - Lines starting with a hyphen and space are parsed as decisions @id(GRAMMAR-02)
+  - Plain text lines without a hyphen or trailing colon are parsed as notes @id(GRAMMAR-03)
+  - Inline "@tag" and "@tag(value)" tokens are parsed inside sections, decisions, and notes @id(GRAMMAR-04) [1]
+  - Email addresses inside text are not misparsed as "@tag" tokens @id(GRAMMAR-05) [2]
+
+DesignLines adds these to the TaskPaper outline:
+  - Inline footnote markers like [1] are parsed as footnote references and dimmed @id(GRAMMAR-06)
+  - Footnote definitions starting with [1] are parsed as footnotes with dimmed markers @id(GRAMMAR-07)
+  - Lines starting with # are parsed as comments @id(GRAMMAR-08)
+  - Priority tags like @critical highlight as warnings while @id and others remain comment gray @id(GRAMMAR-09)
+  - A plain unindented line underlined with three or more = is a level one document heading @id(GRAMMAR-10)
+  - A plain unindented line underlined with three or more - is a level two document heading @id(GRAMMAR-11)
+  - A document heading contains everything up to the next heading of its level, without indentation @id(GRAMMAR-12)
+  - Document headings appear in the outline, with their contents listed under them @id(GRAMMAR-13)
+  - A line of three or more hyphens that is not under a plain line separates the documents in a file @id(GRAMMAR-14)
+  - Footnotes belonging to a specific section must be indented to reflect that nesting @id(GRAMMAR-15)
+  - Footnotes belonging to a specific document must not be indented, to reflect that they belong to the document and not a specific section @id(GRAMMAR-16)
+  - Footnote numbering starts over in each section and in each document @id(GRAMMAR-17)
+  - Text between backticks is literal and is never read as a tag or a footnote marker @id(GRAMMAR-18)
+  - `@planned`, `@proposed`, `@debatable`, `@critical`, and `@security` stand out wherever they appear @id(GRAMMAR-19)
+  - A line holding only tags, indented directly under a section or decision, tags that section or decision @id(GRAMMAR-20) @proposed
+
+Zed editor integration applies the expected visual style and formatting:
+  - Both .taskpaper and .design file extensions activate the DesignLines grammar @id(ZED-01)
+  - Code fences with `taskpaper`, `design`, and `designlines` activate the DesignLines grammar @id(ZED-04)
+  - Section headings are highlighted as titles in the current Zed theme @id(ZED-02)
+  - All ordinary "@tag" metadata tokens are dimmed as comments in the current Zed theme @id(ZED-03)
+
+DesignLines provides full structural outlining of software decisions in .design files: @id(OUTLINE-01)
+  - Section headings and decisions are included in the outline @id(OUTLINE-02)
+  - Highlighted tags are preserved, along with tags appearing inside a decision @id(OUTLINE-03)
+  - Ordinary trailing tags are hidden from the outline @id(OUTLINE-04)
+
+Automated linting enforces decision formatting:
+  - Every decision line must remain on a single line @id(LINTER-01)
+  - A warning is issued when a line's prose (excluding metadata and footnote definitions) exceeds 180 characters @id(LINTER-02)
+  - Every "@id(VALUE)" across all .design files must be globally unique @id(LINTER-03)
+  - Every footnote marker [N] has a matching [N] definition in its section or its document @id(LINTER-04)
+
+[1] Tag names follow TaskPaper: letters of any alphabet, digits, underscores, hyphens, and dots between those.
+    A value is everything up to the closing parenthesis, where a backslash escapes the next character.
+[2] Prevents false tag matches on strings like user@example.com when writing decisions or notes.

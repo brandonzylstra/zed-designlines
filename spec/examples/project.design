@@ -1,0 +1,29 @@
+# Example only: these are not decisions for this repository.
+
+Checkout service
+================
+
+Accounts
+--------
+
+The app protects user accounts:
+  - Accounts lock after 5 failed logins in 10 minutes @id(AUTH-01) @critical [1]
+    - A successful login resets the failure counter @id(AUTH-02)
+    - Admin accounts are unlocked by hand, never automatically @id(AUTH-03) @security
+  - Passwords are at least 12 characters @id(AUTH-04)
+  - Inactive sessions expire after 30 minutes @id(AUTH-05) @debatable
+  - Login by emailed link replaces passwords @id(AUTH-06) @proposed
+  [1] The lock lasts 15 minutes, and a locked request gets `429 Too Many Requests`.
+
+Payments
+--------
+
+Money is never lost or invented:
+  - Every transfer debits one account and credits another by the same amount @id(PAY-01) @critical
+  - Prices are stored in cents, never as fractions @id(PAY-02)
+  - Refunds go back to the original payment method @id(PAY-03) @planned [1]
+  [1] Store credit is the only exception, and only when the customer asks for it.
+
+Customers can always see what they were charged:
+  - Every charge has a receipt the customer can open later @id(PAY-04)
+  - A receipt never changes after it is issued @id(PAY-05)

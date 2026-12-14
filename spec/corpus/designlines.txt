@@ -1,0 +1,574 @@
+================================================================================
+Sections, nested decisions, tags, and priority tags
+================================================================================
+
+The app protects user accounts:
+  - Accounts lock after 5 failures @id(AUTH-01) @spec(auth.feature) @critical [1]
+    - Successful logins reset counter @id(AUTH-01a)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    title: (section_heading)
+    (block
+      (decision
+        text: (decision_text
+          (text))
+        (metadata
+          (tag)
+          (tag)
+          (priority_tag)
+          (reference))
+        (block
+          (decision
+            text: (decision_text
+              (text))
+            (metadata
+              (tag))))))))
+
+================================================================================
+Email addresses are not parsed as tags
+================================================================================
+
+- Contact support@example.com for help @id(HELP-01)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decision
+    text: (decision_text
+      (text))
+    (metadata
+      (tag))))
+
+================================================================================
+Comments and footnote definitions
+================================================================================
+
+# Section comment
+Footnotes:
+  [1] Locked requests return HTTP 429.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (section
+    title: (section_heading)
+    (block
+      (footnote
+        marker: (reference)
+        (text)))))
+
+================================================================================
+Section headings may carry tags
+================================================================================
+
+Accounts: @spec(spec/auth.feature) @critical
+  - Lock after 5 failures @id(AUTH-01)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (section_heading)
+    (metadata
+      (tag)
+      (priority_tag))
+    (block
+      (decision
+        (decision_text
+          (text))
+        (metadata
+          (tag))))))
+
+================================================================================
+A colon in the middle of a line does not make a section
+================================================================================
+
+Note: this is still a note
+Opening hours 10:30 to 18:00:
+- Rule ending with a colon:
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (note
+    (text))
+  (section
+    (section_heading))
+  (decision
+    (decision_text
+      (text))))
+
+================================================================================
+Blocks close across several levels and blank lines
+================================================================================
+
+A:
+  B:
+    - deep @id(X-1)
+      child note
+
+
+- top level again
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (section_heading)
+    (block
+      (section
+        (section_heading)
+        (block
+          (decision
+            (decision_text
+              (text))
+            (metadata
+              (tag))
+            (block
+              (note
+                (text))))))))
+  (decision
+    (decision_text
+      (text))))
+
+================================================================================
+Stray at-signs and brackets stay text
+================================================================================
+
+- Mail a@b.c or @ the desk, see [TODO] and @criticality [2]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decision
+    (decision_text
+      (text)
+      (text)
+      (text)
+      (text)
+      (text))
+    (metadata
+      (tag)
+      (reference))))
+
+================================================================================
+Footnote definitions and comments inside a block
+================================================================================
+
+Footnotes:
+  # explanatory comment
+  [1] First @planned
+  [2]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (section_heading)
+    (block
+      (comment)
+      (footnote
+        (reference)
+        (text)
+        (metadata
+          (status_tag)))
+      (footnote
+        (reference)))))
+
+================================================================================
+Windows line endings
+================================================================================
+
+Proj:
+  - crlf rule @id(A-1)
+
+Next:
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (section_heading)
+    (block
+      (decision
+        (decision_text
+          (text))
+        (metadata
+          (tag)))))
+  (section
+    (section_heading)))
+
+================================================================================
+Trailing tags are metadata, tags inside a sentence are not
+================================================================================
+
+- Use @id to name a rule and @spec(path) to link it @id(X-1) @spec(a.feature) [1]
+- Ends with a footnote marker only [2]
+- Marker then tag [3] @planned
+@only @tags
+Note with @inline tag and trailer @critical
+[4] Footnote text @planned
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (decision
+    (decision_text
+      (text)
+      (tag)
+      (text)
+      (tag)
+      (text))
+    (metadata
+      (tag)
+      (tag)
+      (reference)))
+  (decision
+    (decision_text
+      (text))
+    (metadata
+      (reference)))
+  (decision
+    (decision_text
+      (text))
+    (metadata
+      (reference)
+      (status_tag)))
+  (note
+    (metadata
+      (tag)
+      (tag)))
+  (note
+    (text)
+    (tag)
+    (text)
+    (metadata
+      (priority_tag)))
+  (footnote
+    (reference)
+    (text)
+    (metadata
+      (status_tag))))
+
+================================================================================
+Footnotes inside a section, numbering restarted, and at the end
+================================================================================
+
+A:
+  - one [1]
+  [1] belongs to A
+
+B:
+  - two [1]
+  - three [2]
+  [1] belongs to B
+
+[2] belongs to the document
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (section_heading)
+    (block
+      (decision
+        (decision_text
+          (text))
+        (metadata
+          (reference)))
+      (footnote
+        (reference)
+        (text))))
+  (section
+    (section_heading)
+    (block
+      (decision
+        (decision_text
+          (text))
+        (metadata
+          (reference)))
+      (decision
+        (decision_text
+          (text))
+        (metadata
+          (reference)))
+      (footnote
+        (reference)
+        (text))))
+  (footnote
+    (reference)
+    (text)))
+
+================================================================================
+A hyphen line separates documents
+================================================================================
+
+A:
+  - one [1]
+
+[1] first document
+
+---
+
+B:
+  - two [1]
+  --- indented hyphens are a note
+
+-----
+[1] third document
+--- not a separator
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (section_heading)
+    (block
+      (decision
+        (decision_text
+          (text))
+        (metadata
+          (reference)))))
+  (footnote
+    (reference)
+    (text))
+  (separator)
+  (section
+    (section_heading)
+    (block
+      (decision
+        (decision_text
+          (text))
+        (metadata
+          (reference)))
+      (note
+        (text))))
+  (separator)
+  (footnote
+    (reference)
+    (text))
+  (note
+    (text)))
+
+================================================================================
+Every hash line is a comment
+================================================================================
+
+# Accounts #
+## Notes on C# and F# ##
+# just a comment
+# ends with a hash but no space before it#
+##########
+#no space after the hash #
+# #
+A:
+  # indented, so a comment #
+  - rule
+# Last #
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (comment)
+  (section
+    (section_heading)
+    (block
+      (comment)
+      (decision
+        (decision_text
+          (text)))))
+  (comment))
+
+================================================================================
+Underlined lines are headings
+================================================================================
+
+Accounts and payments
+=====
+
+Accounts
+---
+Passwords:
+  - one
+  Indented text
+  ---
+
+Not a section: because text follows
+===
+A note
+
+---
+Underlined colon line:
+---
+Tagged section: @id(X-1)
+---
+- a rule
+---
+too short
+==
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (part
+    (heading
+      (heading_text)
+      (heading_underline))
+    (subpart
+      (heading
+        (heading_text)
+        (heading_underline))
+      (section
+        (section_heading)
+        (block
+          (decision
+            (decision_text
+              (text)))
+          (note
+            (text))
+          (note
+            (text))))))
+  (part
+    (heading
+      (heading_text)
+      (heading_underline))
+    (note
+      (text)))
+  (separator)
+  (subpart
+    (heading
+      (heading_text)
+      (heading_underline))
+    (section
+      (section_heading)
+      (metadata
+        (tag))))
+  (separator)
+  (decision
+    (decision_text
+      (text)))
+  (separator)
+  (note
+    (text))
+  (note
+    (text)))
+
+================================================================================
+Backticks hold literal text
+================================================================================
+
+A:
+  - Use `@planned` and `[1]` in `some code` but @real here @id(A-1)
+  - A lone ` backtick is text
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (section_heading)
+    (block
+      (decision
+        (decision_text
+          (text)
+          (code)
+          (text)
+          (code)
+          (text)
+          (code)
+          (text)
+          (tag)
+          (text))
+        (metadata
+          (tag)))
+      (decision
+        (decision_text
+          (text)
+          (text)
+          (text))))))
+
+================================================================================
+Tag names follow TaskPaper
+================================================================================
+
+A:
+  - Uses @café and @v1.2 inline here
+  - Ends a sentence with @planned.
+  - Trailing ones @naïve @v2.0.1 @note(a \) b) @critical
+Section: @größe(1.5)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (section_heading)
+    (block
+      (decision
+        (decision_text
+          (text)
+          (tag)
+          (text)
+          (tag)
+          (text)))
+      (decision
+        (decision_text
+          (text)
+          (status_tag)
+          (text)))
+      (decision
+        (decision_text
+          (text))
+        (metadata
+          (tag)
+          (tag)
+          (tag)
+          (priority_tag)))))
+  (section
+    (section_heading)
+    (metadata
+      (tag))))
+
+================================================================================
+A line of tags under a section or decision
+================================================================================
+
+Payments:
+  @security
+  - Refunds need approval before any money moves
+    @id(PAY-01) @critical [1]
+    - A nested decision
+  [1] Detail.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (section
+    (section_heading)
+    (block
+      (note
+        (metadata
+          (priority_tag)))
+      (decision
+        (decision_text
+          (text))
+        (block
+          (note
+            (metadata
+              (tag)
+              (priority_tag)
+              (reference)))
+          (decision
+            (decision_text
+              (text)))))
+      (footnote
+        (reference)
+        (text)))))

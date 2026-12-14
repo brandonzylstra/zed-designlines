@@ -1,0 +1,12 @@
+id = "designlines"
+name = "DesignLines"
+version = "0.1.0"
+schema_version = 1
+authors = ["Brandon Zylstra"]
+description = "Syntax highlighting for Design Outlines (.design): one-line, high-level design decisions, cleanly organized."
+repository = "https://github.com/brandonzylstra/zed-designlines"
+
+[grammars.designlines]
+repository = "https://github.com/brandonzylstra/zed-designlines"
+rev = "main"
+path = "."

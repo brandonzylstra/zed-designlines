@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Regenerate src/parser.c (and the other generated files in src/) from grammar.js.
+# src/scanner.c is hand-written, so src/ must never be deleted wholesale.
+# --js-runtime native reads grammar.js without needing Node installed.
+# --abi 14 is the parser format this extension has been built and tested with in Zed.
+tree-sitter generate --js-runtime native --abi 14
+# Redraw docs/grammar.svg from the new grammar. This fails if src/scanner.c has changed since
+# docs/scanner.svg was last checked against it.
+bin/diagram

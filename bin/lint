@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Check .design files for mistakes the grammar can't catch.
+
+  bin/lint                  checks spec/*.design together
+  bin/lint FILE [FILE...]   checks the named files together
+
+Errors (the exit status is 1 when there are any):
+  - an @id value used more than once, anywhere in the files checked
+  - a footnote marker such as [1] with no [1] footnote in its section or its document
+  - a line of plain text indented directly under a decision, which is how a decision that was
+    wrapped onto a second line looks; detail about a decision belongs in a footnote
+  - a line holding only tags that is not the first line indented under a section or decision;
+    such a line tags the line it is under, so anywhere else it is unclear what it tags
+Warnings (they don't change the exit status):
+  - a line whose prose is over 180 characters, not counting indentation, trailing tags and
+    footnote markers; footnotes themselves are exempt
+
+Uses only the Python standard library.
+"""
+
+import glob
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROSE_LIMIT = 180
+TAB_WIDTH = 2  # the same as in src/scanner.c
+
+CODE = re.compile(r"`[^`]+`")
+TAG = r"@[\w.\-]+(?:\((?:\\.|[^)\\])*\))?"
+ID = re.compile(r"(?:^|\s)@id\(((?:\\.|[^)\\])*)\)")
+MARKER = re.compile(r"\[(\d+)\]")
+TRAILING_METADATA = re.compile(rf"(?:\s+(?:{TAG}|\[\d+\]))+\s*$")
+UNDERLINE = re.compile(r"^(={3,}|-{3,})\s*$")
+
+
+class Line:
+    def __init__(self, number, raw):
+        self.number = number
+        body = raw.rstrip("\r\n")
+        text = body.lstrip(" \t")
+        blank = body[: len(body) - len(text)]
+        self.indent = sum(TAB_WIDTH if character == "\t" else 1 for character in blank)
+        self.text = text.rstrip()
+        # Text between backticks is literal, so tags and markers inside it don't count.
+        self.plain = CODE.sub(lambda match: " " * len(match.group()), self.text)
+        self.is_comment = self.text.startswith("#")
+        footnote = re.match(r"\[(\d+)\]", self.text)
+        self.footnote = footnote.group(1) if footnote else None
+        self.parent = None    # the nearest line above that this one is indented under
+        self.document = 0     # which document of the file, counting "---" separators
+
+
+def read(path):
+    """Read a file into lines, leaving out blank lines, comments, underlines and separators."""
+    with open(path, encoding="utf-8") as file:
+        every = [Line(number, raw) for number, raw in enumerate(file, 1)]
+    lines, document, open_lines = [], 0, []
+    for position, line in enumerate(every):
+        if not line.text or line.is_comment:
+            continue
+        if line.indent == 0 and UNDERLINE.match(line.text):
+            above = every[position - 1] if position else None
+            is_heading_underline = (above is not None and above.text and above.indent == 0
+                                    and above.text[0] not in "-[#@")
+            if not is_heading_underline and line.text.startswith("-"):
+                document += 1  # a separator starts a new document
+                open_lines = []
+            continue
+        while open_lines and open_lines[-1].indent >= line.indent:
+            open_lines.pop()
+        line.parent = open_lines[-1] if open_lines else None
+        line.document = document
+        open_lines.append(line)
+        lines.append(line)
+    return lines
+
+
+def check(paths):
+    errors, warnings = [], []
+    ids = {}
+
+    def without_metadata(line):
+        return TRAILING_METADATA.sub("", " " + line.plain).strip()
+
+    def is_section_or_decision(line):
+        return line.text.startswith("- ") or (not line.footnote and without_metadata(line).endswith(":"))
+    for path in paths:
+        name = path
+        lines = read(path)
+        # Where each footnote number is defined: under a parent line, or at document level.
+        defined = {(line.document, id(line.parent) if line.parent else None, line.footnote)
+                   for line in lines if line.footnote}
+        has_child = set()  # the lines that already have something indented under them
+        for line in lines:
+            where = f"{name}:{line.number}"
+            is_first_child = line.parent is not None and id(line.parent) not in has_child
+            if line.parent is not None:
+                has_child.add(id(line.parent))
+            for match in ID.finditer(line.plain):
+                ids.setdefault(match.group(1), []).append(where)
+
+            if line.footnote:
+                continue
+
+            prose_only = without_metadata(line)
+            if not prose_only and not line.text.startswith("- "):
+                # A line of tags: it tags the section or decision it is the first line under.
+                if not (is_first_child and is_section_or_decision(line.parent)):
+                    errors.append(f"{where}: error: a line of tags must be the first line indented under "
+                                  f"the section or decision it tags")
+            is_note = prose_only and not line.text.startswith("- ") and not prose_only.endswith(":")
+            if is_note and line.parent is not None and line.parent.text.startswith("- "):
+                errors.append(f"{where}: error: plain text under a decision; keep the decision on one line, "
+                              f"or put the detail in a footnote")
+
+            prose = re.sub(r"^- ", "", TRAILING_METADATA.sub("", line.text))
+            if len(prose) > PROSE_LIMIT:
+                warnings.append(f"{where}: warning: the prose is {len(prose)} characters long "
+                                f"(the limit is {PROSE_LIMIT})")
+
+            for number in MARKER.findall(line.plain):
+                # Look in the line's own section, then each section around it, then the document.
+                scope = line
+                while scope is not None and (line.document, id(scope), number) not in defined:
+                    scope = scope.parent
+                if scope is None and (line.document, None, number) not in defined:
+                    errors.append(f"{where}: error: no [{number}] footnote in this section "
+                                  f"or at the end of this document")
+
+    for value, places in sorted(ids.items()):
+        if len(places) > 1:
+            for place in places:
+                others = ", ".join(other for other in places if other != place)
+                errors.append(f"{place}: error: @id({value}) is also used at {others}")
+    return errors, warnings
+
+
+if __name__ == "__main__":
+    paths = sys.argv[1:] or sorted(os.path.relpath(path) for path in glob.glob(os.path.join(ROOT, "spec", "*.design")))
+    errors, warnings = check(paths)
+    for message in warnings + errors:
+        print(message, file=sys.stderr)
+    if not errors:
+        print(f"bin/lint: {len(paths)} file(s) checked, no errors"
+              + (f", {len(warnings)} warning(s)" if warnings else ""))
+    sys.exit(1 if errors else 0)

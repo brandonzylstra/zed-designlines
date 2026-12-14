@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""Draw the two diagrams in docs/.
+
+docs/grammar.svg  A railroad diagram of every rule in the grammar. It is drawn from src/grammar.json,
+                  so run bin/build first and it always matches the grammar.
+docs/scanner.svg  A flow diagram of the order in which src/scanner.c makes its decisions. It is drawn
+                  from the SCANNER_STEPS list below, which has to be kept in step with scanner.c by hand.
+                  SCANNER_CHECKED records which scanner.c the list was last compared with, and this
+                  script fails when scanner.c is no longer that one.
+
+bin/build runs this script. bin/test runs it with --check, which writes nothing and fails when either
+diagram is out of date.
+
+Uses only the Python standard library.
+"""
+
+import hashlib
+import json
+import os
+import sys
+from xml.sax.saxutils import escape
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+MONO_FACE = 'font-family="Menlo, Consolas, monospace"'
+SANS_FACE = 'font-family="Helvetica, Arial, sans-serif"'
+MONO = MONO_FACE + ' font-size="12"'
+SANS = SANS_FACE + ' font-size="13"'
+STROKE = 'stroke="#333" stroke-width="1.5" fill="none"'
+FILL = {
+    "literal": "#e3f4e1",  # actual characters
+    "rule": "#e1eefb",     # another rule of the grammar
+    "scanner": "#fff3cf",  # a token produced by src/scanner.c
+}
+
+
+def text_width(text, per_char=7.25):
+    return len(text) * per_char
+
+
+# ---------------------------------------------------------------------------------------------------
+# Railroad diagram of the grammar
+# ---------------------------------------------------------------------------------------------------
+
+# What to show in place of a regular expression too long to read in a box, by rule name.
+LABELS = {
+    "status_tag": "@planned, @proposed or @debatable, optionally with (value)",
+    "priority_tag": "@critical or @security, optionally with (value)",
+    "tag": "@name, optionally with (value)",
+    "text": "a run of words",
+}
+
+ARC = 10   # radius of the curves where a track branches
+GAP = 14   # track between two boxes in a sequence
+
+
+class Box:
+    """One station on the track: literal characters, another rule, or a scanner token."""
+
+    def __init__(self, label, kind):
+        self.label, self.kind = label, kind
+        self.w = max(34, text_width(label) + 18)
+        self.up = self.down = 12
+
+    def draw(self, x, y, out):
+        shape = 'rx="11"' if self.kind == "literal" else 'rx="2"'
+        dash = ' stroke-dasharray="5 3"' if self.kind == "scanner" else ""
+        out.append(f'<rect x="{x:.1f}" y="{y - 12:.1f}" width="{self.w:.1f}" height="24" {shape} '
+                   f'fill="{FILL[self.kind]}" stroke="#333" stroke-width="1.5"{dash}/>')
+        out.append(f'<text x="{x + self.w / 2:.1f}" y="{y + 4:.1f}" text-anchor="middle" {MONO}>'
+                   f'{escape(self.label)}</text>')
+
+
+class Skip:
+    """Plain track: nothing is read."""
+    w = up = down = 0
+
+    def draw(self, x, y, out):
+        pass
+
+
+class Sequence:
+    def __init__(self, items):
+        self.items = items
+        self.w = sum(i.w for i in items) + GAP * (len(items) - 1)
+        self.up = max(i.up for i in items)
+        self.down = max(i.down for i in items)
+
+    def draw(self, x, y, out):
+        for n, item in enumerate(self.items):
+            if n:
+                out.append(f'<path d="M{x - GAP:.1f} {y}h{GAP}" {STROKE}/>')
+            item.draw(x, y, out)
+            x += item.w + GAP
+
+
+class Choice:
+    """The first item stays on the main track; the others branch off below it."""
+
+    def __init__(self, items):
+        self.items = items
+        self.inner = max(i.w for i in items)
+        self.w = self.inner + 4 * ARC
+        self.offsets = [0]
+        for previous, item in zip(items, items[1:]):
+            offset = self.offsets[-1] + previous.down + 8 + item.up
+            self.offsets.append(max(offset, self.offsets[-1] + 2 * ARC))
+        self.up = items[0].up
+        self.down = self.offsets[-1] + items[-1].down
+
+    def draw(self, x, y, out):
+        left, right = x + 2 * ARC, x + 2 * ARC + self.inner
+        for item, offset in zip(self.items, self.offsets):
+            row = y + offset
+            if offset == 0:
+                out.append(f'<path d="M{x:.1f} {y}H{left:.1f}" {STROKE}/>')
+                out.append(f'<path d="M{right:.1f} {y}H{x + self.w:.1f}" {STROKE}/>')
+            else:
+                out.append(f'<path d="M{x:.1f} {y}a{ARC} {ARC} 0 0 1 {ARC} {ARC}V{row - ARC:.1f}'
+                           f'a{ARC} {ARC} 0 0 0 {ARC} {ARC}" {STROKE}/>')
+                out.append(f'<path d="M{right:.1f} {row:.1f}a{ARC} {ARC} 0 0 0 {ARC} {-ARC}V{y + ARC:.1f}'
+                           f'a{ARC} {ARC} 0 0 1 {ARC} {-ARC}" {STROKE}/>')
+            item.draw(left, row, out)
+            if item.w < self.inner:
+                out.append(f'<path d="M{left + item.w:.1f} {row:.1f}H{right:.1f}" {STROKE}/>')
+
+
+class OneOrMore:
+    """The item, with a track that loops back underneath it."""
+
+    def __init__(self, item):
+        self.item = item
+        self.w = item.w + 4 * ARC
+        self.up = item.up
+        self.loop = max(item.down + 8, 2 * ARC)
+        self.down = self.loop + 6
+
+    def draw(self, x, y, out):
+        left, right = x + 2 * ARC, x + 2 * ARC + self.item.w
+        bottom = y + self.loop
+        out.append(f'<path d="M{x:.1f} {y}H{left:.1f}" {STROKE}/>')
+        out.append(f'<path d="M{right:.1f} {y}H{x + self.w:.1f}" {STROKE}/>')
+        self.item.draw(left, y, out)
+        out.append(f'<path d="M{right:.1f} {y}a{ARC} {ARC} 0 0 1 {ARC} {ARC}V{bottom - ARC:.1f}'
+                   f'a{ARC} {ARC} 0 0 1 {-ARC} {ARC}H{left:.1f}a{ARC} {ARC} 0 0 1 {-ARC} {-ARC}'
+                   f'V{y + ARC:.1f}a{ARC} {ARC} 0 0 1 {ARC} {-ARC}" {STROKE}/>')
+        middle = (left + right) / 2
+        out.append(f'<path d="M{middle - 5:.1f} {bottom:.1f}l8 -4.5v9z" fill="#333"/>')
+
+
+def convert(node, rule, externals):
+    """Turn one node of src/grammar.json into something drawable."""
+    kind = node["type"]
+    if kind == "SEQ":
+        items = [convert(member, rule, externals) for member in node["members"]]
+        items = [item for item in items if not isinstance(item, Skip)]
+        return Sequence(items) if len(items) > 1 else (items[0] if items else Skip())
+    if kind == "CHOICE":
+        items = [convert(member, rule, externals) for member in node["members"]]
+        real = [item for item in items if not isinstance(item, Skip)]
+        if len(real) < len(items):  # one alternative is "nothing": draw it as the main track
+            return Choice([Skip()] + real)
+        return Choice(real) if len(real) > 1 else real[0]
+    if kind == "REPEAT":
+        return Choice([Skip(), OneOrMore(convert(node["content"], rule, externals))])
+    if kind == "REPEAT1":
+        return OneOrMore(convert(node["content"], rule, externals))
+    if kind == "SYMBOL":
+        return Box(node["name"], "scanner" if node["name"] in externals else "rule")
+    if kind == "ALIAS":
+        inner = node["content"]
+        if inner["type"] == "SYMBOL":
+            box_kind = "scanner" if inner["name"] in externals else "rule"
+            return Box(f'{node["value"]}  (from {inner["name"]})', box_kind)
+        return convert(inner, rule, externals)
+    if kind == "STRING":
+        return Box('"' + node["value"] + '"', "literal")
+    if kind == "PATTERN":
+        pattern = node["value"]
+        if len(pattern) > 36:
+            return Box(LABELS.get(rule, pattern[:33] + "..."), "literal")
+        return Box("/" + pattern + "/", "literal")
+    if kind == "BLANK":
+        return Skip()
+    # FIELD, TOKEN, IMMEDIATE_TOKEN and the PREC variants only wrap their content.
+    return convert(node["content"], rule, externals)
+
+
+def draw_grammar():
+    with open(os.path.join(ROOT, "src", "grammar.json")) as file:
+        grammar = json.load(file)
+    externals = {entry["name"] for entry in grammar["externals"] if "name" in entry}
+
+    out = []
+    margin, y, widest = 24, 30, 0
+
+    out.append(f'<text x="{margin}" y="{y}" {SANS_FACE} font-size="18" font-weight="bold">'
+               f'The {escape(grammar["name"])} grammar</text>')
+    y += 22
+    out.append(f'<text x="{margin}" y="{y}" {SANS}>Follow a track from left to right. '
+               f'A branch is a choice, and a loop under a box means it can repeat.</text>')
+    y += 30
+    x = margin
+    for label, kind in (("characters in the file", "literal"), ("another rule", "rule"),
+                        ("a token from the scanner", "scanner")):
+        box = Box(label, kind)
+        box.draw(x, y, out)
+        x += box.w + 16
+    y += 44
+    out.append(f'<text x="{margin}" y="{y}" {SANS}>A rule whose name starts with an underscore '
+               f'is used for parsing but does not appear in the syntax tree.</text>')
+    y += 26
+
+    for name, body in grammar["rules"].items():
+        track = convert(body, name, externals)
+        y += 22
+        out.append(f'<text x="{margin}" y="{y}" {MONO_FACE} font-size="14" font-weight="bold">'
+                   f'{escape(name)}</text>')
+        y += 16 + track.up
+        start = margin + 8
+        out.append(f'<circle cx="{start}" cy="{y}" r="4.5" fill="#333"/>')
+        out.append(f'<path d="M{start} {y}h20" {STROKE}/>')
+        track.draw(start + 20, y, out)
+        end = start + 20 + track.w
+        out.append(f'<path d="M{end:.1f} {y}h20" {STROKE}/>')
+        out.append(f'<circle cx="{end + 20:.1f}" cy="{y}" r="4.5" fill="#fff" stroke="#333" stroke-width="2"/>')
+        widest = max(widest, end + 20)
+        y += track.down + 14
+
+    write_svg("grammar.svg", max(widest + margin, 760), y + margin, out)
+
+
+# ---------------------------------------------------------------------------------------------------
+# Flow diagram of the scanner
+# ---------------------------------------------------------------------------------------------------
+
+# The scanner's decisions, in the order src/scanner.c makes them. Each question is a diamond. The
+# answer that ends the scan goes right, to the boxes listed under "then"; the other answer goes down.
+#   ("step", [lines])                                  something the scanner does
+#   ("ask", [lines], ending answer, [(shape, lines)])  a question, and where the ending answer leads
+# Shapes on the right: "token" (the scanner returns it) and "decline" (it returns nothing).
+SCANNER_STEPS = [
+    ("step", ["The parser asks for the next token and says", "which scanner tokens are allowed here"]),
+    ("ask", ["Is the parser recovering", "from an error?"], "yes",
+     [("decline", ["decline"])]),
+    ("step", ["Skip spaces and tabs,", "measuring the indentation"]),
+    ("ask", ["End of the file?"], "yes",
+     [("token", ["_newline, once"]), ("token", ["then _dedent for each", "block still open"]),
+      ("decline", ["then decline"])]),
+    ("ask", ["End of the line?"], "yes",
+     [("token", ["_newline, including any", "blank lines after it"])]),
+    ("ask", ["Indented further than the", "current block, where a", "block may open?"], "yes",
+     [("token", ["_indent", "(remember the width)"])]),
+    ("ask", ["Indented less than", "the current block?"], "yes",
+     [("token", ["_dedent", "(forget the width)"])]),
+    ("ask", ["Was the title of a document", "heading just read?"], "yes",
+     [("token", ["heading_underline:", "the run of = or -"])]),
+    ("ask", ["Unindented line starting with", "a hyphen, where a separator", "may appear?"], "yes",
+     [("token", ["_separator_marker, if it is three", "or more hyphens and nothing else"]),
+      ("decline", ["otherwise", "decline"])]),
+    ("ask", ["Is the next character @ or [,", "where trailing tags may start?"], "yes",
+     [("token", ["_metadata_start or _line_metadata_start,", "if only tags and footnote markers",
+                 "remain on the line"]),
+      ("decline", ["otherwise", "decline"])]),
+    ("ask", ["Is this the start of a line,", "where a heading may appear?"], "no",
+     [("decline", ["decline"])]),
+    ("ask", ["Unindented plain line, with", "a line of = or - under it?"], "yes",
+     [("token", ["_title_1 if it is =", "_title_2 if it is -"])]),
+    ("ask", ["Does the line end in a colon,", "apart from trailing tags?"], "yes",
+     [("token", ["section_heading"])]),
+    ("end", ["decline: the grammar's own", "tokenizer reads the text"]),
+]
+
+# The fingerprint of the src/scanner.c that SCANNER_STEPS was last compared with. After changing
+# scanner.c: compare the steps above with its scan function, fix them if needed, then put the new
+# fingerprint (this script prints it) here.
+SCANNER_CHECKED = "3f5b960d32c22ee2"
+
+LINE = 16  # height of one line of text in the flow diagram
+
+
+def lines_of_text(lines, x, y, out, extra=""):
+    top = y - (len(lines) - 1) * LINE / 2 + 4.5
+    for n, line in enumerate(lines):
+        out.append(f'<text x="{x:.1f}" y="{top + n * LINE:.1f}" text-anchor="middle" {SANS}{extra}>'
+                   f'{escape(line)}</text>')
+
+
+def hexagon(x, y, w, h):
+    return (f"M{x + 14:.1f} {y:.1f}H{x + w - 14:.1f}L{x + w:.1f} {y + h / 2:.1f}L{x + w - 14:.1f} {y + h:.1f}"
+            f"H{x + 14:.1f}L{x:.1f} {y + h / 2:.1f}Z")
+
+
+def outcome(shape, lines, x, y, out):
+    """Draw a token or decline box whose left edge is at x and whose middle is at height y."""
+    w = max(text_width(line, 6.7) for line in lines) + 40
+    h = len(lines) * LINE + 18
+    if shape == "token":
+        out.append(f'<rect x="{x:.1f}" y="{y - h / 2:.1f}" width="{w:.1f}" height="{h}" rx="{h / 2}" '
+                   f'fill="{FILL["scanner"]}" stroke="#333" stroke-width="1.5"/>')
+    else:
+        out.append(f'<path d="{hexagon(x, y - h / 2, w, h)}" fill="#e6e6e6" stroke="#333" stroke-width="1.5"/>')
+    lines_of_text(lines, x + w / 2, y, out)
+    return w
+
+
+def arrow(x1, y1, x2, y2, out):
+    out.append(f'<path d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}" {STROKE} marker-end="url(#arrow)"/>')
+
+
+def draw_scanner():
+    out = ['<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+           'orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>']
+    margin, center = 24, 200
+    y = 30
+    out.append(f'<text x="{margin}" y="{y}" {SANS_FACE} font-size="18" font-weight="bold">'
+               f'What the scanner decides, in order</text>')
+    y += 22
+    out.append(f'<text x="{margin}" y="{y}" {SANS}>src/scanner.c is called before each token. '
+               f'It answers these questions from the top and stops at the first outcome.</text>')
+
+    # Legend: one of each shape.
+    y += 40
+    x = margin
+    out.append(f'<rect x="{x}" y="{y - 15}" width="92" height="30" rx="2" fill="#fff" stroke="#333" stroke-width="1.5"/>')
+    lines_of_text(["a step"], x + 46, y, out)
+    x += 110
+    out.append(f'<path d="M{x} {y}l52 -19l52 19l-52 19z" fill="{FILL["rule"]}" stroke="#333" stroke-width="1.5"/>')
+    lines_of_text(["a question"], x + 52, y, out)
+    x += 122
+    x += outcome("token", ["a token is returned"], x, y, out) + 18
+    outcome("decline", ["no token: the grammar reads on"], x, y, out)
+    y += 44
+
+    widest = 0
+    previous_bottom = None
+    for step in SCANNER_STEPS:
+        kind, lines = step[0], step[1]
+        if kind == "ask":
+            w, h = 300, len(lines) * LINE + 52
+        else:
+            w, h = max(text_width(line, 6.7) for line in lines) + 36, len(lines) * LINE + 18
+        top = y
+        middle = top + h / 2
+        if previous_bottom is not None:
+            arrow(center, previous_bottom[0], center, top, out)
+            if previous_bottom[1]:
+                out.append(f'<text x="{center + 8}" y="{previous_bottom[0] + 15:.1f}" {SANS_FACE} font-size="12" '
+                           f'fill="#555">{previous_bottom[1]}</text>')
+
+        if kind == "ask":
+            out.append(f'<path d="M{center - w / 2} {middle}L{center} {top}L{center + w / 2} {middle}'
+                       f'L{center} {top + h}Z" fill="{FILL["rule"]}" stroke="#333" stroke-width="1.5"/>')
+            lines_of_text(lines, center, middle, out)
+            ending, outcomes = step[2], step[3]
+            x = center + w / 2
+            for n, (shape, text) in enumerate(outcomes):
+                arrow(x, middle, x + 44, middle, out)
+                if n == 0:
+                    out.append(f'<text x="{x + 12:.1f}" y="{middle - 7:.1f}" {SANS_FACE} font-size="12" '
+                               f'fill="#555">{ending}</text>')
+                x += 44
+                x += outcome(shape, text, x, middle, out)
+            widest = max(widest, x)
+            previous_bottom = (top + h, "no" if ending == "yes" else "yes")
+        elif kind == "end":
+            out.append(f'<path d="{hexagon(center - w / 2, top, w, h)}" fill="#e6e6e6" stroke="#333" stroke-width="1.5"/>')
+            lines_of_text(lines, center, middle, out)
+            previous_bottom = (top + h, "")
+        else:
+            out.append(f'<rect x="{center - w / 2:.1f}" y="{top}" width="{w:.1f}" height="{h}" rx="2" fill="#fff" '
+                       f'stroke="#333" stroke-width="1.5"/>')
+            lines_of_text(lines, center, middle, out)
+            previous_bottom = (top + h, "")
+        y = top + h + 34
+
+    write_svg("scanner.svg", max(widest + margin, 760), y - 34 + margin, out)
+
+
+CHECK_ONLY = "--check" in sys.argv[1:]
+problems = []
+
+
+def write_svg(name, width, height, body):
+    content = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height:.0f}" '
+               f'viewBox="0 0 {width:.0f} {height:.0f}">\n'
+               '<rect width="100%" height="100%" fill="#fff"/>\n' + "\n".join(body) + "\n</svg>\n")
+    path = os.path.join(ROOT, "docs", name)
+    if CHECK_ONLY:
+        current = open(path).read() if os.path.exists(path) else ""
+        if current != content:
+            problems.append(f"docs/{name} is out of date: run bin/diagram.")
+        return
+    with open(path, "w") as file:
+        file.write(content)
+    print(f"wrote docs/{name}")
+
+
+def scanner_fingerprint():
+    with open(os.path.join(ROOT, "src", "scanner.c"), "rb") as file:
+        return hashlib.sha256(file.read()).hexdigest()[:16]
+
+
+if __name__ == "__main__":
+    draw_grammar()
+    draw_scanner()
+    if scanner_fingerprint() != SCANNER_CHECKED:
+        problems.append(
+            "src/scanner.c has changed since the scanner diagram was last checked.\n"
+            "  Compare SCANNER_STEPS in bin/diagram with the scan function in src/scanner.c and fix the steps\n"
+            f'  if needed. Then set SCANNER_CHECKED = "{scanner_fingerprint()}" in bin/diagram and run it again.')
+    for problem in problems:
+        print(f"bin/diagram: {problem}", file=sys.stderr)
+    sys.exit(1 if problems else 0)

@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Rebuild the DesignLines dev extension in a running Zed.
+#
+# Zed compiles the grammar from the repository and revision named in extension.toml, but reads the
+# query files from this folder. A rebuild while the two differ can pair a new query with an old parser
+# and stop the language from loading, so this script refuses to rebuild in that state.
+#
+# It works by pressing Command-K, Command-E, Command-R in Zed (Zed's chord prefix, then Extension,
+# then Rebuild), which needs this entry in Zed's keymap.json:
+#   { "context": "Workspace", "bindings": { "cmd-k cmd-e cmd-r": "zed::RebuildDevExtension" } }
+# and Accessibility permission (System Settings, Privacy & Security) for the terminal running it.
+
+cd "$(dirname "$0")/.."
+
+changed=$(git status --porcelain -- grammar.js src languages extension.toml)
+if [ -n "$changed" ]; then
+  echo "Not rebuilding: commit these first, because Zed builds the grammar from a commit." >&2
+  echo "$changed" >&2
+  exit 1
+fi
+
+# Where extension.toml tells Zed to get the grammar: a GitHub URL or a file:// path, and a branch or commit.
+repository=$(sed -n 's/^repository = "\(.*\)"$/\1/p' extension.toml | tail -n 1)
+rev=$(sed -n 's/^rev = "\(.*\)"$/\1/p' extension.toml | tail -n 1)
+# A branch is looked up in that repository; anything it does not know as a branch is taken as a commit.
+if ! refs=$(git ls-remote "$repository" 2>&1); then
+  echo "Not rebuilding: cannot read the repository named in extension.toml ($repository):" >&2
+  echo "$refs" >&2
+  exit 1
+fi
+source_commit=$(printf '%s\n' "$refs" | awk -v ref="refs/heads/$rev" '$2 == ref { print $1 }')
+source_commit=${source_commit:-$rev}
+if [ "$source_commit" != "$(git rev-parse HEAD)" ]; then
+  echo "Not rebuilding: Zed would build the grammar from $rev of $repository," >&2
+  echo "which is not the commit you are on. Push, or change extension.toml, first." >&2
+  exit 1
+fi
+
+if ! pgrep -xq zed; then
+  echo "Zed is not running." >&2
+  exit 1
+fi
+
+# Zed keeps a checkout of the grammar here and does not move it to a newer commit of the same branch.
+rm -rf grammars
+
+osascript \
+  -e 'tell application "Zed" to activate' \
+  -e 'delay 0.5' \
+  -e 'tell application "System Events" to keystroke "k" using command down' \
+  -e 'tell application "System Events" to keystroke "e" using command down' \
+  -e 'tell application "System Events" to keystroke "r" using command down'
+echo "Asked Zed to rebuild the dev extension at $(git rev-parse --short HEAD)."

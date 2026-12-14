@@ -1,0 +1,38 @@
+# Example only: these are not decisions for this repository.
+# Open this file in Zed to see how every part of a .design file is displayed.
+# A line starting with a hash, like these three, is a comment.
+
+A level one document heading
+============================
+
+A level two document heading
+----------------------------
+
+A section heading ends with a colon:
+  - A decision starts with a hyphen and a space @id(TOUR-01)
+    - Decisions nest by indentation @id(TOUR-02)
+  - Tags at the end of a line are metadata and are dimmed @id(TOUR-03) @example(value)
+  - A tag such as @id inside a sentence is displayed prominently @id(TOUR-04)
+  - Text in backticks is literal, so `@planned` and `[1]` here are not a tag or a footnote marker @id(TOUR-05)
+  - A long decision can keep its tags on a line of their own, indented directly under it
+    @id(TOUR-06) @critical
+  - A footnote marker points to a footnote in the same section [1]
+  - A marker with no footnote in its section points to one at the end of the document [2]
+  A plain line is a note. Mail to billing@example.com is plain text, not a tag.
+  [1] A section's footnote is indented inside the section.
+
+Status and priority tags stand out wherever they are:
+  - Decided but not built yet @planned
+  - Suggested, and not in force until a human approves it @proposed
+  - In force, but open to one objection @debatable
+  - A high-risk guard rail @critical
+  - Another kind of high-risk guard rail @security
+
+[2] A document's footnote is not indented and sits at the end of the document.
+
+---
+
+A line of three or more hyphens starts a second document in the same file:
+  - Its footnote numbers start over [1]
+
+[1] This is a different footnote from the [1] in the first document.

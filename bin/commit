@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Make sure everything Zed builds from is committed, so that bin/zed-rebuild can run:
+#   bin/build && bin/test && bin/commit && bin/zed-rebuild
+# (with a `git push` before the rebuild when extension.toml names a GitHub repository)
+#
+# Exits 0 once those files are committed, and nonzero if the user chooses to exit.
+
+cd "$(dirname "$0")/.."
+
+# The files Zed builds the extension from: the same list bin/zed-rebuild checks.
+paths=(grammar.js src languages extension.toml)
+
+pending() { git status --porcelain -- "${paths[@]}"; }
+
+while true; do
+  changed=$(pending)
+  if [ -z "$changed" ]; then
+    echo "Everything Zed builds from is committed ($(git rev-parse --short HEAD))."
+    exit 0
+  fi
+
+  echo "Not committed yet:"
+  echo "$changed"
+  echo
+  echo "  (A) I will commit manually"
+  echo "  (B) commit these files from this script"
+  echo "  (C) exit"
+  read -r -n 1 -p "Choose A, B, or C: " choice
+  echo
+
+  case "$choice" in
+    a|A)
+      read -r -s -n 1 -p "-- press any key when you have committed --"
+      echo
+      ;;
+    b|B)
+      message=""
+      while [ -z "$message" ]; do
+        read -r -p "Commit message: " message
+      done
+      git add -- "${paths[@]}"
+      git commit -m "$message" -- "${paths[@]}"
+      ;;
+    c|C)
+      exit 1
+      ;;
+    *)
+      echo "Please press A, B, or C."
+      ;;
+  esac
+done

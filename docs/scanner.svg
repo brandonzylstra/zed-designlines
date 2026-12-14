@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="941" height="1676" viewBox="0 0 941 1676">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<text x="24" y="30" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="bold">What the scanner decides, in order</text>
+<text x="24" y="52" font-family="Helvetica, Arial, sans-serif" font-size="13">src/scanner.c is called before each token. It answers these questions from the top and stops at the first outcome.</text>
+<rect x="24" y="77" width="92" height="30" rx="2" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="70.0" y="96.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">a step</text>
+<path d="M134 92l52 -19l52 19l-52 19z" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="186.0" y="96.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">a question</text>
+<rect x="256.0" y="75.0" width="167.3" height="34" rx="17.0" fill="#fff3cf" stroke="#333" stroke-width="1.5"/>
+<text x="339.6" y="96.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">a token is returned</text>
+<path d="M455.3 75.0H668.3L682.3 92.0L668.3 109.0H455.3L441.3 92.0Z" fill="#e6e6e6" stroke="#333" stroke-width="1.5"/>
+<text x="561.8" y="96.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">no token: the grammar reads on</text>
+<rect x="37.9" y="136" width="324.1" height="50" rx="2" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="157.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">The parser asks for the next token and says</text>
+<text x="200.0" y="173.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">which scanner tokens are allowed here</text>
+<path d="M200.0 186.0L200.0 220.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M50.0 262.0L200 220L350.0 262.0L200 304Z" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="258.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">Is the parser recovering</text>
+<text x="200.0" y="274.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">from an error?</text>
+<path d="M350.0 262.0L394.0 262.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="362.0" y="255.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">yes</text>
+<path d="M408.0 245.0H466.9L480.9 262.0L466.9 279.0H408.0L394.0 262.0Z" fill="#e6e6e6" stroke="#333" stroke-width="1.5"/>
+<text x="437.4" y="266.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">decline</text>
+<path d="M200.0 304.0L200.0 338.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="208" y="319.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">no</text>
+<rect x="98.2" y="338" width="203.5" height="50" rx="2" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="359.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">Skip spaces and tabs,</text>
+<text x="200.0" y="375.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">measuring the indentation</text>
+<path d="M200.0 388.0L200.0 422.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M50.0 456.0L200 422L350.0 456.0L200 490Z" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="460.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">End of the file?</text>
+<path d="M350.0 456.0L394.0 456.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="362.0" y="449.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">yes</text>
+<rect x="394.0" y="439.0" width="133.8" height="34" rx="17.0" fill="#fff3cf" stroke="#333" stroke-width="1.5"/>
+<text x="460.9" y="460.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">_newline, once</text>
+<path d="M527.8 456.0L571.8 456.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="571.8" y="431.0" width="180.7" height="50" rx="25.0" fill="#fff3cf" stroke="#333" stroke-width="1.5"/>
+<text x="662.1" y="452.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">then _dedent for each</text>
+<text x="662.1" y="468.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">block still open</text>
+<path d="M752.5 456.0L796.5 456.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M810.5 439.0H902.9L916.9 456.0L902.9 473.0H810.5L796.5 456.0Z" fill="#e6e6e6" stroke="#333" stroke-width="1.5"/>
+<text x="856.7" y="460.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">then decline</text>
+<path d="M200.0 490.0L200.0 524.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="208" y="505.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">no</text>
+<path d="M50.0 558.0L200 524L350.0 558.0L200 592Z" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="562.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">End of the line?</text>
+<path d="M350.0 558.0L394.0 558.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="362.0" y="551.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">yes</text>
+<rect x="394.0" y="533.0" width="194.1" height="50" rx="25.0" fill="#fff3cf" stroke="#333" stroke-width="1.5"/>
+<text x="491.1" y="554.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">_newline, including any</text>
+<text x="491.1" y="570.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">blank lines after it</text>
+<path d="M200.0 592.0L200.0 626.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="208" y="607.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">no</text>
+<path d="M50.0 676.0L200 626L350.0 676.0L200 726Z" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="664.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">Indented further than the</text>
+<text x="200.0" y="680.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">current block, where a</text>
+<text x="200.0" y="696.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">block may open?</text>
+<path d="M350.0 676.0L394.0 676.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="362.0" y="669.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">yes</text>
+<rect x="394.0" y="651.0" width="174.0" height="50" rx="25.0" fill="#fff3cf" stroke="#333" stroke-width="1.5"/>
+<text x="481.0" y="672.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">_indent</text>
+<text x="481.0" y="688.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">(remember the width)</text>
+<path d="M200.0 726.0L200.0 760.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="208" y="741.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">no</text>
+<path d="M50.0 802.0L200 760L350.0 802.0L200 844Z" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="798.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">Indented less than</text>
+<text x="200.0" y="814.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">the current block?</text>
+<path d="M350.0 802.0L394.0 802.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="362.0" y="795.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">yes</text>
+<rect x="394.0" y="777.0" width="160.6" height="50" rx="25.0" fill="#fff3cf" stroke="#333" stroke-width="1.5"/>
+<text x="474.3" y="798.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">_dedent</text>
+<text x="474.3" y="814.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">(forget the width)</text>
+<path d="M200.0 844.0L200.0 878.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="208" y="859.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">no</text>
+<path d="M50.0 920.0L200 878L350.0 920.0L200 962Z" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="916.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">Was the title of a document</text>
+<text x="200.0" y="932.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">heading just read?</text>
+<path d="M350.0 920.0L394.0 920.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="362.0" y="913.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">yes</text>
+<rect x="394.0" y="895.0" width="160.6" height="50" rx="25.0" fill="#fff3cf" stroke="#333" stroke-width="1.5"/>
+<text x="474.3" y="916.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">heading_underline:</text>
+<text x="474.3" y="932.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">the run of = or -</text>
+<path d="M200.0 962.0L200.0 996.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="208" y="977.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">no</text>
+<path d="M50.0 1046.0L200 996L350.0 1046.0L200 1096Z" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="1034.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">Unindented line starting with</text>
+<text x="200.0" y="1050.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">a hyphen, where a separator</text>
+<text x="200.0" y="1066.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">may appear?</text>
+<path d="M350.0 1046.0L394.0 1046.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="362.0" y="1039.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">yes</text>
+<rect x="394.0" y="1021.0" width="261.1" height="50" rx="25.0" fill="#fff3cf" stroke="#333" stroke-width="1.5"/>
+<text x="524.5" y="1042.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">_separator_marker, if it is three</text>
+<text x="524.5" y="1058.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">or more hyphens and nothing else</text>
+<path d="M655.1 1046.0L699.1 1046.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M713.1 1021.0H785.4L799.4 1046.0L785.4 1071.0H713.1L699.1 1046.0Z" fill="#e6e6e6" stroke="#333" stroke-width="1.5"/>
+<text x="749.2" y="1042.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">otherwise</text>
+<text x="749.2" y="1058.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">decline</text>
+<path d="M200.0 1096.0L200.0 1130.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="208" y="1111.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">no</text>
+<path d="M50.0 1172.0L200 1130L350.0 1172.0L200 1214Z" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="1168.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">Is the next character @ or [,</text>
+<text x="200.0" y="1184.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">where trailing tags may start?</text>
+<path d="M350.0 1172.0L394.0 1172.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="362.0" y="1165.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">yes</text>
+<rect x="394.0" y="1139.0" width="308.0" height="66" rx="33.0" fill="#fff3cf" stroke="#333" stroke-width="1.5"/>
+<text x="548.0" y="1160.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">_metadata_start or _line_metadata_start,</text>
+<text x="548.0" y="1176.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">if only tags and footnote markers</text>
+<text x="548.0" y="1192.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">remain on the line</text>
+<path d="M702.0 1172.0L746.0 1172.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M760.0 1147.0H832.3L846.3 1172.0L832.3 1197.0H760.0L746.0 1172.0Z" fill="#e6e6e6" stroke="#333" stroke-width="1.5"/>
+<text x="796.1" y="1168.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">otherwise</text>
+<text x="796.1" y="1184.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">decline</text>
+<path d="M200.0 1214.0L200.0 1248.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="208" y="1229.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">no</text>
+<path d="M50.0 1290.0L200 1248L350.0 1290.0L200 1332Z" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="1286.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">Is this the start of a line,</text>
+<text x="200.0" y="1302.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">where a heading may appear?</text>
+<path d="M350.0 1290.0L394.0 1290.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="362.0" y="1283.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">no</text>
+<path d="M408.0 1273.0H466.9L480.9 1290.0L466.9 1307.0H408.0L394.0 1290.0Z" fill="#e6e6e6" stroke="#333" stroke-width="1.5"/>
+<text x="437.4" y="1294.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">decline</text>
+<path d="M200.0 1332.0L200.0 1366.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="208" y="1347.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">yes</text>
+<path d="M50.0 1408.0L200 1366L350.0 1408.0L200 1450Z" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="1404.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">Unindented plain line, with</text>
+<text x="200.0" y="1420.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">a line of = or - under it?</text>
+<path d="M350.0 1408.0L394.0 1408.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="362.0" y="1401.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">yes</text>
+<rect x="394.0" y="1383.0" width="167.3" height="50" rx="25.0" fill="#fff3cf" stroke="#333" stroke-width="1.5"/>
+<text x="477.6" y="1404.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">_title_1 if it is =</text>
+<text x="477.6" y="1420.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">_title_2 if it is -</text>
+<path d="M200.0 1450.0L200.0 1484.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="208" y="1465.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">no</text>
+<path d="M50.0 1526.0L200 1484L350.0 1526.0L200 1568Z" fill="#e1eefb" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="1522.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">Does the line end in a colon,</text>
+<text x="200.0" y="1538.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">apart from trailing tags?</text>
+<path d="M350.0 1526.0L394.0 1526.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="362.0" y="1519.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">yes</text>
+<rect x="394.0" y="1509.0" width="140.5" height="34" rx="17.0" fill="#fff3cf" stroke="#333" stroke-width="1.5"/>
+<text x="464.2" y="1530.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">section_heading</text>
+<path d="M200.0 1568.0L200.0 1602.0" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+<text x="208" y="1583.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#555">no</text>
+<path d="M108.9 1602.0H291.1L305.1 1627.0L291.1 1652.0H108.9L94.9 1627.0Z" fill="#e6e6e6" stroke="#333" stroke-width="1.5"/>
+<text x="200.0" y="1623.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">decline: the grammar's own</text>
+<text x="200.0" y="1639.5" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13">tokenizer reads the text</text>
+</svg>
